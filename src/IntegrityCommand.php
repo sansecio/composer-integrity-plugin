@@ -4,13 +4,15 @@ namespace Sansec\Integrity;
 
 use Composer\Command\BaseCommand;
 use DI\Container;
-use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
 class IntegrityCommand extends BaseCommand
 {
+    private const EXIT_SUCCESS = 0;
+    private const EXIT_FAILURE = 1;
+
     private const OPTION_NAME_SKIP_MATCH = 'skip-match';
     private const OPTION_NAME_JSON = 'json';
 
@@ -66,6 +68,6 @@ class IntegrityCommand extends BaseCommand
         );
         $verdictRenderer->render($output, $verdicts);
 
-        return $this->hasMismatchingVerdicts($verdicts) ? Command::FAILURE : Command::SUCCESS;
+        return $this->hasMismatchingVerdicts($verdicts) ? self::EXIT_FAILURE : self::EXIT_SUCCESS;
     }
 }
